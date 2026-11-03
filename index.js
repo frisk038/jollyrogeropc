@@ -3,9 +3,11 @@ const STORAGE_KEY = 'lastRoger';
 
 const imageEl = document.getElementById('roger-image');
 const nameEl = document.getElementById('roger-name');
-const buttonEl = document.getElementById('reroll');
+const revealEl = document.getElementById('reveal');
+const rerollEl = document.getElementById('reroll');
 
 let rogers = [];
+let current = null;
 
 async function init() {
     try {
@@ -21,7 +23,7 @@ async function init() {
     }
 
     show(pick());
-    buttonEl.hidden = false;
+    rerollEl.hidden = false;
 }
 
 // Random flag, skipping the one shown last so a reload always changes it.
@@ -33,11 +35,17 @@ function pick() {
 }
 
 function show(roger) {
+    current = roger;
     localStorage.setItem(STORAGE_KEY, roger.file);
+
     imageEl.classList.remove('is-loaded');
-    imageEl.alt = roger.name ? 'Jolly Roger — ' + roger.name : 'Jolly Roger One Piece';
     imageEl.src = IMAGE_DIR + roger.file;
-    nameEl.textContent = roger.name || '';
+
+    // The name stays out of the DOM until revealed, alt text included,
+    // otherwise the answer is one inspector click away.
+    imageEl.alt = 'Jolly Roger à identifier';
+    nameEl.textContent = '';
+    revealEl.hidden = false;
 
     // Already in cache: the load event fired before we could listen for it.
     if (imageEl.complete) {
@@ -55,8 +63,15 @@ imageEl.addEventListener('load', reveal);
 imageEl.addEventListener('error', () => {
     reveal();
     nameEl.textContent = 'Ce drapeau a coulé avec le navire';
+    revealEl.hidden = true;
 });
 
-buttonEl.addEventListener('click', () => show(pick()));
+revealEl.addEventListener('click', () => {
+    nameEl.textContent = current.name || 'Équipage inconnu';
+    imageEl.alt = 'Jolly Roger — ' + (current.name || 'équipage inconnu');
+    revealEl.hidden = true;
+});
+
+rerollEl.addEventListener('click', () => show(pick()));
 
 init();

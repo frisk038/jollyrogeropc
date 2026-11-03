@@ -9,6 +9,7 @@
 <body>
     <main>
         <h1>Jolly Roger</h1>
+        <p class="prompt">À quel équipage appartient ce drapeau ?</p>
 
         <div class="flag">
             <img id="roger-image" alt="">
@@ -16,7 +17,10 @@
 
         <p id="roger-name" class="name"></p>
 
-        <button id="reroll" type="button" hidden>En hisser un autre</button>
+        <div class="actions">
+            <button id="reveal" type="button" hidden>Dévoiler</button>
+            <button id="reroll" type="button" hidden>En hisser un autre</button>
+        </div>
     </main>
 
     <script src="index.js"></script>
