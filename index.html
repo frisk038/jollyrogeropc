@@ -1,28 +1,48 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jolly Roger</title>
-    <link rel="stylesheet" href="index.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jolly Roger OPC — Reconnais les emblèmes</title>
+  <meta name="description" content="Reconnais le Jolly Roger de chaque équipage One Piece. À toi de jouer, capitaine !" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏴</text></svg>" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <main>
-        <h1>Jolly Roger</h1>
-        <p class="prompt">À quel équipage appartient ce drapeau ?</p>
 
-        <div class="flag">
-            <img id="roger-image" alt="">
-        </div>
+  <div class="waves-top"></div>
 
-        <p id="roger-name" class="name"></p>
+  <header>
+    <div class="header-inner">
+      <div class="game-icon">🏴‍☠️</div>
+      <h1>Jolly <span>Roger</span></h1>
+      <p class="subtitle">À quel équipage appartient ce drapeau ?</p>
+      <a class="back-btn" href="https://frisk038.github.io/OnePieceGames/">← Tous les jeux</a>
+    </div>
+  </header>
 
-        <div class="actions">
-            <button id="reveal" type="button" hidden>Dévoiler</button>
-            <button id="reroll" type="button" hidden>En hisser un autre</button>
-        </div>
-    </main>
+  <main>
+    <section class="game">
+      <div class="flag card">
+        <img id="roger-image" alt="" />
+      </div>
 
-    <script src="index.js"></script>
+      <p id="roger-name" class="name" aria-live="polite"></p>
+
+      <div class="actions">
+        <button id="reveal" class="btn-primary" type="button" hidden>Dévoiler</button>
+        <button id="reroll" class="btn-outline" type="button" hidden>En hisser un autre</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>⚓ Fait avec passion par <strong>frisk038</strong> — <em>Je serai le Roi des Pirates !</em></p>
+  </footer>
+
+  <div class="waves-bottom"></div>
+
+  <script src="index.js"></script>
 </body>
 </html>
